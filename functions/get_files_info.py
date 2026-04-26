@@ -9,7 +9,7 @@ def get_files_info(working_directory, directory="."):
     if not valid_target_dir:
         return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
         #raise Exception(f'Error: Cannot list "{directory}" as it is outside the permitted working directory')
-    
+    print(f"DEBUG: checking target_dir={target_dir}, exists={os.path.exists(target_dir)}, isdir={os.path.isdir(target_dir)}")
     if not os.path.isdir(target_dir):
         return f'Error: "{directory}" is not a directory'
         #raise Exception(f'Error: "{directory}" is not a directory')
@@ -33,3 +33,14 @@ def get_files_info(working_directory, directory="."):
         )
     
     return output
+
+if __name__ == "__main__":
+    test_cases=[
+        get_files_info("calculator", "."),
+        get_files_info("calculator", "pkg"),
+        get_files_info("calculator", "/bin"),
+        get_files_info("calculator", "../"),
+    ]
+
+    for case in test_cases:
+        print(case)
