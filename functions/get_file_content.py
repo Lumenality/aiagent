@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 from config import MAX_CHARS
 def get_file_content(working_directory, file_path):
     
@@ -23,7 +24,21 @@ def get_file_content(working_directory, file_path):
             content += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
 
     return content
-    
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Gets content in a specified file relative to the working directory, providing contents of said file",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path to file to read from, relative to the working directory (does not have a default)",
+            ),
+        },
+    ),
+)
+
 if __name__ == "__main__":
     test_cases=[
         get_file_content("calculator", "lorem.txt"),
