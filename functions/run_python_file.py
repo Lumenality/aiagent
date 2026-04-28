@@ -58,8 +58,9 @@ schema_run_python_file = types.FunctionDeclaration(
                 description="Directory path to file to read from, relative to the working directory (does not have a default)",
             ),
             "args": types.Schema(
-                type=types.Type.LIST,
+                type=types.Type.ARRAY,
                 description="List of arguments to pass along to the subprocess running the python file, inputting them to the subprocess with cmd.extend(args)",
+                items=types.Schema(type=types.Type.STRING),
             ),
         },
     ),
